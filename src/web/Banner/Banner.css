@@ -66,3 +66,75 @@
   outline: 3px solid var(--chaos-focus-ring);
   outline-offset: 2px;
 }
+
+/* ─── Actions ─────────────────────────────────────────────────── */
+
+.chaos-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+/* Outline/ghost buttons take the banner's hue instead of the page ink. */
+.chaos-banner__actions .chaos-btn--outline,
+.chaos-banner__actions .chaos-btn--ghost {
+  --chaos-btn-fg: var(--chaos-banner-ink);
+  --chaos-btn-border: var(--chaos-banner-tone);
+}
+
+/* ─── Bar variant: edge to edge at the top of the page ───────── */
+
+.chaos-banner--bar {
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.625rem;
+  row-gap: 0.375rem;
+  border-width: 0 0 2px;
+  border-radius: 0;
+  /* Content lines up with the page (1240 px, same as the landing nav). */
+  padding-block: 0.5rem;
+  padding-inline: max(clamp(1rem, 4vw, 3rem), calc((100% - 1240px) / 2));
+  font-size: 0.875rem;
+}
+.chaos-banner--bar .chaos-banner__icon { padding-top: 0; }
+/* Text keeps a readable measure; actions drop below it on narrow screens. */
+.chaos-banner--bar .chaos-banner__body { flex: 1 1 16rem; }
+.chaos-banner--bar .chaos-banner__title { margin-right: 0.375rem; }
+.chaos-banner--bar .chaos-banner__dismiss { margin: -0.75rem -0.75rem -0.75rem 0; }
+
+.chaos-banner__more {
+  display: inline-flex;
+  align-items: center;
+  /* Full touch target, pulled back so it adds one text line, not 44 px. */
+  min-height: var(--chaos-touch-target, 44px);
+  margin: -0.75rem 0 -0.75rem;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.chaos-banner__more:focus-visible {
+  outline: 3px solid var(--chaos-focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--chaos-radius-sm, 4px);
+}
+
+@media (max-width: 640px) {
+  .chaos-banner--bar { font-size: 0.8125rem; }
+  /* Two lines on phones; the "Mehr anzeigen" toggle opens the rest. */
+  .chaos-banner--bar .chaos-banner__content:not(.chaos-banner__content--expanded) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+  /* Indent wrapped actions under the text, not under the icon. */
+  .chaos-banner--bar .chaos-banner__actions { margin-left: calc(18px + 0.625rem); }
+}

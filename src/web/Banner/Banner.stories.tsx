@@ -45,3 +45,48 @@ export const Dismissible: Story = {
     );
   },
 };
+
+/** Edge-to-edge system notice at the very top of the app or site. */
+export const Bar: Story = {
+  parameters: { layout: 'fullscreen' },
+  args: {
+    type: 'warning',
+    variant: 'bar',
+    children:
+      'Der E-Mail-Versand ist momentan beeinträchtigt. Einladungen, Bestätigungs- und Passwort-Mails kommen eventuell verzögert oder gar nicht an.',
+    onDismiss: () => {},
+  },
+};
+
+/** Bar with actions — outline buttons take the banner's hue. */
+export const BarWithActions: Story = {
+  parameters: { layout: 'fullscreen' },
+  args: {
+    type: 'warning',
+    variant: 'bar',
+    title: 'Support-Modus',
+    children: 'Jugendgruppe St. Martin · Restzeit 1 h 42 min',
+    role: 'status',
+    actions: (
+      <>
+        <Button size="xs" variant="outline">+2 h verlängern</Button>
+        <Button size="xs" variant="outline">Support beenden</Button>
+      </>
+    ),
+  },
+};
+
+/** Several bars stack without gaps; each keeps its own bottom rule. */
+export const BarStack: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => (
+    <div>
+      <Banner type="error" variant="bar" onDismiss={() => {}}>
+        Störung: Anmeldungen schlagen gerade fehl. Wir arbeiten an einer Lösung.
+      </Banner>
+      <Banner type="info" variant="bar">
+        Support-Modus aktiv: ChaosOps-Support ist in eurer Organisation und hilft euch gerade.
+      </Banner>
+    </div>
+  ),
+};
